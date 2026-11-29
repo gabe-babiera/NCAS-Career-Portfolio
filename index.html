@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Portfolio – NCAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: earnest, mission-minded student portfolio; calm and precise.
+   IDEA: a NASA mission patch + flight plan: the career as a mission with stages.
+   PICTURE: an embroidered-style patch: Earth limb, orbit, station, inner-ear canals at its heart.
+   COLOUR and TYPE: deep orbit indigo, Earth-limb blue, one warm launch-orange accent; Sora + Source Sans 3.
+   LAYOUT: starfield hero, summary, skill chips, experience cards, flight-plan timeline, PDF-style resume, references. */
+:root{color-scheme:dark;--bg:#080c1f;--bg2:#0e1430;--card:#131b3f;--card2:#18224d;--ink:#eef1fb;--mute:#a7b0d4;--line:rgba(160,180,255,.16);--blue:#7cc4ff;--orange:#ff8a4c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+a{color:var(--blue)}
+sup a{text-decoration:none;font-weight:600;color:var(--orange);padding:0 1px;font-size:.85em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);position:relative}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{color:var(--orange);font:600 15px Sora,sans-serif;margin:0 0 8px}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(8,12,31,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:Sora;font-size:16px;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+a.li{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:8px;transition:transform .15s}
+a.li:hover{transform:translateY(-2px)}a.li:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{background:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 28% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 46% 12%,#fff9,transparent),radial-gradient(1px 1px at 62% 82%,#fff6,transparent),radial-gradient(1.2px 1.2px at 88% 30%,#fff8,transparent),radial-gradient(1px 1px at 8% 88%,#fff6,transparent),radial-gradient(1px 1px at 52% 48%,#fff5,transparent),
+ radial-gradient(900px 500px at 85% 40%,rgba(47,111,208,.35),transparent 70%),radial-gradient(700px 400px at 0% 100%,rgba(255,138,76,.10),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;min-height:min(78vh,640px)}
+.hero .name{font:600 20px Sora,sans-serif;color:var(--blue);margin:0 0 14px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;margin:0 0 24px}
+.hero h1 span{display:block;color:var(--mute);font-weight:500;font-size:.5em;margin-top:12px}
+.contactrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:99px;padding:9px 16px;font-size:15px;color:var(--ink)}
+.patch{width:100%;max-width:480px;margin-inline:auto;display:block;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55))}
+.patch .orb{animation:orb 40s linear infinite;transform-origin:250px 250px}
+@keyframes orb{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.patch .orb{animation:none}html{scroll-behavior:auto}}
+.summary{display:block;gap:clamp(28px,4vw,56px);align-items:start}
+.summary p{max-width:68ch}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:0;position:sticky;top:90px}
+.facts dt{color:var(--mute);font-size:14px}.facts dd{margin:2px 0 16px;font-weight:600}.facts dd:last-child{margin-bottom:0}
+.wc{color:var(--mute);font-size:14px}
+.sk{margin-top:28px}
+.sgroup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.sgroup h3{color:var(--blue);font-size:16px;margin-bottom:16px}
+.sgroup+.sgroup h3{color:var(--orange)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:16px}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:24px;background:var(--card)}
+.exp header{grid-column:1/-1;padding:24px 26px 6px;display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;align-items:baseline}
+.exp header h3{margin:0;font-size:21px}
+.exp header p{margin:0;color:var(--mute);font-size:15px}
+.exp section{padding:16px 26px 26px}
+.photos{grid-column:1/-1;display:grid;gap:12px;padding:14px 26px 4px}
+.photos.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.photos figure{margin:0;border-radius:12px;overflow:hidden;background:var(--card2);aspect-ratio:16/9}
+.photos.n1 figure{aspect-ratio:21/9}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos.n1 img{object-position:center 62%}
+.exp section+section{border-left:1px solid var(--line);background:rgba(124,196,255,.045)}
+.exp h4{font:600 14px Sora,sans-serif;margin:0 0 10px;color:var(--blue)}
+.exp section+section h4{color:var(--orange)}
+.exp ul{margin:0;padding-left:20px}.exp li{margin:0 0 8px}.exp li:last-child{margin:0}
+.exp li::marker{color:var(--blue)}.exp section+section li::marker{color:var(--orange)}
+.path{list-style:none;padding:0;margin:28px 0 0;position:relative;display:grid;gap:16px}
+.path::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--orange))}
+.path li{position:relative;padding-left:64px}
+.path .dot{position:absolute;left:6px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font:600 13px Sora;color:var(--blue)}
+.path li:last-child .dot{border-color:var(--orange);color:var(--orange)}
+.path .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.path .card h3{margin:0}.path .card p{margin:6px 0 0;color:var(--mute);font-size:16px}
+.cross{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:26px}
+.cross>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.cross .arrow{display:grid;place-items:center;color:var(--orange);font:700 28px Sora;background:none;border:0;padding:0}
+.cross small{color:var(--mute);display:block}
+/* PDF viewer */
+.viewer{max-width:900px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid #3a3f4b;background:#525659;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.vbar{display:flex;align-items:center;gap:12px;background:#323639;color:#e8eaed;padding:10px 16px;font:14px system-ui,sans-serif}
+.vbar .file{display:flex;align-items:center;gap:8px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .file i{width:18px;height:22px;background:#e94235;border-radius:2px;flex:none;font:700 7px/22px system-ui;color:#fff;text-align:center;font-style:normal}
+.vbar .pg{color:#bdc1c6;white-space:nowrap}
+.page{display:block;width:100%;height:auto;max-width:816px;margin:0 auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.vbody{padding:clamp(12px,3vw,32px)}
+.paper{container-type:inline-size;background:#fff;color:#1b1d24;max-width:816px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:4.6cqw 5.8cqw 4cqw;font:1.3cqw/1.36 "Source Sans 3",Calibri,sans-serif;}
+.paper h3{font:700 3cqw/1.1 Sora,sans-serif;margin:0;text-align:center;color:#0b1026}
+.paper .contact{margin:.4cqw 0 1.1cqw;color:#444;text-align:center}
+.paper h4{font:700 1.65cqw Sora,sans-serif;color:#0b1026;border-bottom:.18cqw solid #0b1026;padding-bottom:.25cqw;margin:1.15cqw 0 .55cqw}
+.paper .row{display:flex;justify-content:space-between;gap:1cqw}
+.paper .row b{color:#0b1026}.paper .row span{color:#555;white-space:nowrap}
+.paper ul{margin:.1cqw 0 .4cqw;padding-left:2cqw}.paper li{margin:0}
+.paper a{color:inherit}
+.refs ol{padding-left:22px;color:var(--mute);font-size:15px}
+.refs li{margin:8px 0;overflow-wrap:anywhere}
+.refs li:target{color:var(--ink);background:rgba(255,138,76,.12);border-radius:6px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .wrap,.summary{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0}.patch{max-width:320px}.facts{position:static}}
+@media(max-width:700px){.photos.n2{grid-template-columns:minmax(0,1fr)}.photos.n1 figure{aspect-ratio:4/3}.exp,.sk{grid-template-columns:minmax(0,1fr)}.exp section+section{border-left:0;border-top:1px solid var(--line)}.cross{grid-template-columns:minmax(0,1fr)}.cross .arrow{transform:rotate(90deg)}.vbar .pg{display:none}}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;background:radial-gradient(1200px 700px at 80% 10%,#16205a 0%,transparent 60%),radial-gradient(900px 600px at 0% 80%,#2a1340 0%,transparent 60%),#05081a}
+body{background:transparent}
+.alt{background:linear-gradient(180deg,rgba(14,20,48,.55),rgba(8,12,31,.35))}
+nav{transition:background .3s,border-color .3s}
+nav.top{background:transparent;border-color:transparent;backdrop-filter:none}
+nav a.on{color:var(--ink)}
+nav a.on::after{content:"";display:block;height:2px;background:var(--orange);border-radius:2px;margin-top:2px}
+/* hero */
+.hero{min-height:calc(100vh - 60px);display:grid;align-items:center;overflow:hidden;background:none}
+.hero .wrap{min-height:0;width:100%;position:relative;z-index:1}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-62vw;height:75vw;border-radius:50%;background:radial-gradient(closest-side,#1d4fa8 0%,#123a7a 55%,#0b2556 80%,transparent 81%);box-shadow:0 -6px 40px 6px rgba(124,196,255,.55),inset 0 14px 40px rgba(191,228,255,.5);pointer-events:none}
+.hero h1{background:linear-gradient(180deg,#fff,#c9d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{-webkit-text-fill-color:var(--mute)}
+.patch{animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:var(--ink);text-decoration:none;font-size:14px;display:grid;justify-items:center;gap:6px;opacity:.85}
+.cue i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--orange);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(10px);opacity:0}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;backdrop-filter:blur(8px)}
+.stats div{background:rgba(19,27,63,.78);padding:24px 22px}
+.stats b{display:block;font:700 clamp(32px,4vw,46px)/1 Sora,sans-serif;color:var(--ink)}
+.stats b em{font-style:normal;color:var(--orange)}
+.stats span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+/* cards glass + glow */
+.exp,.sgroup,.facts{background:rgba(19,27,63,.72);backdrop-filter:blur(10px)}
+.exp{transition:border-color .3s,box-shadow .3s}
+.exp:hover{border-color:rgba(124,196,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(124,196,255,.15)}
+.photos figure{position:relative}
+.photos img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.exp:hover .photos img{transform:scale(1.04)}
+.photos figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,12,31,.55));pointer-events:none}
+.chips li{transition:transform .2s,border-color .2s,box-shadow .2s;background:rgba(24,34,77,.8)}
+.chips li:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 24px rgba(124,196,255,.18)}
+.summary p:first-of-type{font-size:clamp(19px,1.7vw,22px);color:var(--ink)}
+.summary p{color:#d6dcf3}
+.viewer{transform-origin:center top}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.patch,.cue i::after{animation:none}}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:0;padding-bottom:120px}.hero::after{bottom:-90vw;height:110vw}.cue{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+  <b>Gabriel Babiera</b>
+  <a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#resume">Resume</a><a href="#references">References</a>
+  <a class="li" href="https://www.linkedin.com/in/gabriel-babiera-8083b0303" aria-label="Gabriel Babiera on LinkedIn" title="LinkedIn"><svg viewBox="0 0 34 34" width="30" height="30" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#0a66c2"/><text x="17" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">in</text></svg></a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <p class="name">Gabriel Babiera</p>
+    <h1>NASA Community College Aerospace Scholars<span>Career Portfolio</span></h1>
+    <div class="contactrow">
+      <a class="li" href="https://www.linkedin.com/in/gabriel-babiera-8083b0303" aria-label="Gabriel Babiera on LinkedIn" title="LinkedIn"><svg viewBox="0 0 34 34" width="46" height="46" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#0a66c2"/><text x="17" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">in</text></svg></a>
+      <span class="pill">babiera.gabriel@gmail.com</span><span class="pill">Aldie, VA</span>
+    </div>
+  </div>
+  <svg class="patch" viewBox="0 0 500 500" role="img" aria-label="Mission patch: Earth, an orbiting station and the inner ear's balance canals">
+    <defs>
+      <radialGradient id="sky" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#22306e"/><stop offset="1" stop-color="#0a0f26"/></radialGradient>
+      <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".25" stop-color="#2f6fd0"/><stop offset="1" stop-color="#123a7a"/></linearGradient>
+      <clipPath id="c"><circle cx="250" cy="250" r="214"/></clipPath>
+      <path id="ring" d="M250,250 m-232,0 a232,232 0 1,1 464,0 a232,232 0 1,1 -464,0"/>
+    </defs>
+    <circle cx="250" cy="250" r="246" fill="#ff8a4c"/>
+    <circle cx="250" cy="250" r="238" fill="#0b1026"/>
+    <text font-family="Sora" font-size="17" font-weight="600" fill="#eef1fb"><textPath href="#ring" startOffset="2%">Human health in spaceflight · Medical scientist pathway · NOVA → NASA ·</textPath></text>
+    <g clip-path="url(#c)">
+      <rect width="500" height="500" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".8">
+        <circle cx="120" cy="120" r="1.6"/><circle cx="330" cy="90" r="1.2"/><circle cx="390" cy="170" r="1.8"/><circle cx="90" cy="230" r="1.1"/><circle cx="180" cy="70" r="1"/><circle cx="420" cy="260" r="1.3"/><circle cx="300" cy="150" r=".9"/><circle cx="150" cy="300" r="1.2"/>
+      </g>
+      <ellipse cx="250" cy="560" rx="330" ry="200" fill="url(#earth)"/>
+      <ellipse cx="250" cy="560" rx="330" ry="200" fill="none" stroke="#bfe4ff" stroke-width="5" opacity=".7"/>
+      <path d="M120 420 q40 -25 90 -10 q30 10 60 -5" fill="none" stroke="#5fae7b" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+      <!-- inner ear: three semicircular canals + cochlea -->
+      <g transform="translate(250 215)" fill="none" stroke-linecap="round">
+        <ellipse rx="70" ry="46" stroke="#7cc4ff" stroke-width="9" transform="rotate(-20)"/>
+        <ellipse rx="46" ry="72" stroke="#9fb3ff" stroke-width="9" transform="rotate(15)"/>
+        <ellipse rx="64" ry="30" stroke="#eef1fb" stroke-width="7" transform="rotate(55)" opacity=".85"/>
+        <path d="M30 40 a22 22 0 1 1 30 22 a14 14 0 1 1 -16 -16 a7 7 0 1 1 8 8" stroke="#ff8a4c" stroke-width="7"/>
+        <circle r="10" fill="#ff8a4c" stroke="none"/>
+      </g>
+      <g class="orb">
+        <ellipse cx="250" cy="250" rx="190" ry="190" fill="none" stroke="#eef1fb" stroke-dasharray="3 9" stroke-width="2" opacity=".45"/>
+        <g transform="translate(250 60)">
+          <rect x="-26" y="-4" width="52" height="8" rx="2" fill="#eef1fb"/>
+          <rect x="-40" y="-14" width="12" height="28" fill="#7cc4ff"/><rect x="28" y="-14" width="12" height="28" fill="#7cc4ff"/>
+          <rect x="-7" y="-9" width="14" height="18" rx="3" fill="#ff8a4c"/>
+        </g>
+      </g>
+    </g>
+    <circle cx="250" cy="250" r="214" fill="none" stroke="#7cc4ff" stroke-width="4"/>
+  </svg>
+</div><a class="cue" href="#summary"><i></i>Scroll</a></header>
+
+<section id="summary" class="band alt"><div class="wrap summary rv">
+  <div>
+    <p class="eyebrow">Overview</p><h2>Executive summary</h2>
+    <p>I am a student at Northern Virginia Community College (NVCC) working toward an Associate in Engineering. After NVCC, I plan to transfer to a four-year institution to complete a bachelor's degree. While I am not yet certain of my exact career path, I am interested in the intersection of medicine and space. I am curious about how the human body adapts to spaceflight, and that curiosity grew as I explored NASA resources through the NASA Community College Aerospace Scholars program.</p>
+    <p>My academic preparation has built a foundation for this interest. In high school, I took a radiology class where I studied the anatomy and physiology of the human body. As an Explainer at the Smithsonian's National Air and Space Museum, I teach visitors aerospace concepts, including how the vestibular system in the inner ear adapts to microgravity. At NVCC, I am taking courses such as chemistry and physics to strengthen my science background, and I research on my own time how the body adapts to space.</p>
+    <p>The NASA role that interests me most is a Biomedical Research Scientist in the Human Health and Performance Directorate at Johnson Space Center, who plans research to reduce the health and performance risks of spaceflight. This role connects to the Medical Scientist occupation on O*NET, which usually requires a doctoral degree. Along the way, I plan to apply for NASA OSTEM internships to gain hands-on research experience.</p>
+    <p class="wc">233 words</p>
+  </div>
+</div></section>
+
+<section id="skills" class="band"><div class="wrap">
+  <p class="eyebrow">Toolkit</p><h2>Technical and professional skills</h2>
+  <div class="sk rv" id="skillGrid"></div>
+</div></section>
+
+<section id="experience" class="band alt"><div class="wrap">
+  <p class="eyebrow">Mission log</p><h2>Experiences and projects</h2>
+  <div id="expList"></div>
+</div></section>
+
+
+<section id="resume" class="band alt"><div class="wrap">
+  <h2>Resume</h2>
+  <div class="viewer rv">
+    <div class="vbar"><span class="file"><i>PDF</i>Gabriel_Babiera_Resume.pdf</span><span class="pg">Page 1 / 1</span></div>
+    <div class="vbody"><img class="page" src="resume.png" width="1700" height="2082" alt="Gabriel Babiera resume, one page"></div>
+  </div>
+</div></section>
+
+<section id="references" class="band refs"><div class="wrap">
+  <h2>References</h2>
+  <ol id="refList"></ol>
+</div></section>
+
+<footer>Gabriel Babiera · babiera.gabriel@gmail.com · NCAS Career Portfolio · November 2026</footer>
+
+<script>
+{
+const s=(n)=>n.map(x=>`<a href="#ref-${x}">${x}</a>`).join(',');
+const skills=[
+ ["Human anatomy and physiology","Technical","High school radiology class on the anatomy and physiology of the human body. Biology and medicine are core knowledge areas for medical scientists.",[2]],
+ ["Space physiology research","Technical","Independent research on how microgravity affects the vestibular system, the inner-ear system for balance and spatial orientation.",[4]],
+ ["Rocket construction and launch","Technical","Built a mid-power rocket with an F-class motor with the SuperNOVA Rocketry Club, from assembly to launch.",[7]],
+ ["Technical troubleshooting","Technical","Troubleshoot audio, video, and lighting systems in real time as AVL Vice President, and hardened Windows and Linux systems in CyberPatriot (Platinum tier).",[7]],
+ ["Safety procedures","Technical","Follow launch safety rules in rocketry and emergency protocols in HOSA. Medical scientists must follow strict safety procedures in the lab.",[2]],
+ ["Science communication and public speaking","Professional","Teach 10+ aerospace concepts to 250+ museum visitors a day. O*NET lists speaking and writing clearly as key abilities for medical scientists.",[2]],
+ ["Leadership","Professional","Vice President of NOVA Online SGA, representing 18,000 students, and Lead of Operations for StemSparks, running 5+ STEM workshops for 100+ students.",[6]],
+ ["Teamwork and collaboration","Professional","Work with club officers, volunteers, and teammates across rocketry, SGA, and HOSA. NASA's human health labs interface with multidisciplinary teams.",[6]]
+];
+document.getElementById('skillGrid').innerHTML=`<ul class="chips">${skills.map(([t])=>`<li>${t}</li>`).join('')}</ul>`;
+
+const exps=[
+ {img:[["explainers.jpg","Smithsonian Explainers in front of a space shuttle at the National Air and Space Museum"]],t:"Explainer, Smithsonian's National Air and Space Museum",m:"Work experience · April 2025 – Present",
+  d:["Interact with 250+ visitors daily through hands-on science demonstrations at discovery stations","Teach 10+ aerospace concepts, including how the vestibular system in the inner ear adapts to microgravity","Adapt explanations for audiences of all ages and backgrounds","Sparked my own research into how the human body changes in space"],
+  a:[`NASA studies this same topic: astronauts can feel nausea and disorientation for a few days while the brain adapts to microgravity`,`NASA's neuroscience team investigates how spaceflight affects the central nervous system and astronaut performance`,`NASA is developing virtual and augmented reality tools to help astronauts adapt, which may also help treat balance disorders on Earth`,`My communication skills match O*NET's emphasis on speaking and writing clearly for medical scientists`]},
+ {img:[["rocket-launch.jpg","A SuperNOVA Rocketry Club rocket lifting off from the launch pad"],["rocketry-team.jpg","SuperNOVA Rocketry Club members with their rockets on launch day"]],t:"Secretary, SuperNOVA Rocketry Club",m:"Project experience · September 2026 – Present",
+  d:["Built a mid-power rocket powered by an F-class motor over four weeks, from construction to launch","Followed launch safety procedures and worked with teammates on the build","Record meeting minutes, maintain club records, and coordinate schedules and updates for members"],
+  a:[`NASA's H-3PO Laboratory at Johnson Space Center works with multidisciplinary teams to analyze physiological data and improve crew health`,`Hands-on building and testing skills are a priority in NASA's Next Gen STEM workforce efforts`,`The careful, step-by-step habits I practice at launches carry over to lab research, where O*NET lists cautiousness and integrity as key traits`]},
+ {t:"Radiology Course and HOSA – Future Health Professionals",m:"Academic experience · John Champe High School",
+  d:["Studied the anatomy and physiology of the human body and how imaging lets us see inside it","Placed 1st in the Regional HOSA CPR/First Aid event and qualified for the State round","Practiced emergency response protocols and hands-on clinical skills with a team"],
+  a:[`Biology and medicine are core knowledge areas for medical scientists on O*NET`,`NASA's Human Research Program focuses on understanding what happens to the human body in space`,`Human Health and Performance internship projects at Johnson Space Center include astronaut musculoskeletal health and Spaceflight Associated Neuro-Ocular Syndrome (SANS)`]}
+];
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.getElementById('expList').innerHTML=exps.map(e=>`<article class="exp rv"><header><h3>${e.t}</h3><p>${e.m}</p></header>${e.img?`<div class="photos n${e.img.length}">${e.img.map(([src,alt])=>`<figure><img src="${src}" alt="${alt}" loading="lazy"></figure>`).join('')}</div>`:''}<section><h4>What I did</h4>${ul(e.d)}</section><section><h4>Alignment with NASA</h4>${ul(e.a)}</section></article>`).join('');
+
+
+const refs=[
+ ["USAJOBS. (n.d.). Biomedical Research Scientist, NASA Johnson Space Center, Human Health and Performance Directorate.","https://www.usajobs.gov/job/605924200"],
+ ["O*NET / My Next Move. (n.d.). Medical scientists (19-1042.00).","https://www.mynextmove.org/vets/profile/summary/19-1042.00"],
+ ["NASA. (n.d.). Internship programs.","https://www.nasa.gov/learning-resources/internship-programs/"],
+ ["NASA. (n.d.). Neuroscience: Re-learning to sense and control motion.","https://www.nasa.gov/mission_pages/station/research/news/neuroscience"],
+ ["NASA. (n.d.). Neuroscience (Human Health and Performance).","https://www.nasa.gov/general/neuroscience/"],
+ ["USAJOBS. (n.d.). Human Physiology, Performance, Protection, and Operations (H-3PO) Laboratory position, NASA Johnson Space Center.","https://www.usajobs.gov/job/601558900"],
+ ["NASA. (n.d.). Next Gen STEM for careers.","https://www.nasa.gov/learning-resources/next-gen-stem-for-careers/"],
+ ["NASA. (2019). Houston We Have a Podcast, Episode 123: Humans in space.","https://www.nasa.gov/podcasts/houston-we-have-a-podcast/humans-in-space"],
+ ["Prosple. (n.d.). Human Health & Performance Directorate division intern, Johnson Space Center.","https://prosple.com/graduate-employers/johnson-space-center/jobs-internships/human-health-performance-directorate-division-intern"]
+];
+document.getElementById('refList').innerHTML=refs.map(([t,u],i)=>`<li id="ref-${i+1}">${t} <a href="${u}">${u}</a></li>`).join('');
+}
+
+{
+const c=document.getElementById('sky'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,S=[],dpr=Math.min(devicePixelRatio||1,2);
+const make=()=>{W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;S=Array.from({length:Math.round(innerWidth*innerHeight/3500)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*dpr,p:Math.random()*6.3,s:Math.random()*.6+.2,z:Math.random()*.6+.2}))};
+let sy=0,shoot=null;
+const frame=t=>{x.clearRect(0,0,W,H);const off=(scrollY*dpr*.15);
+ for(const s of S){const a=rm?.8:.45+.55*Math.abs(Math.sin(s.p+t/1000*s.s));let y=(s.y-off*s.z)%H;if(y<0)y+=H;x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,y,s.r,0,6.3);x.fill()}
+ if(!rm){if(!shoot&&Math.random()<.003)shoot={x:Math.random()*W*.7,y:Math.random()*H*.4,l:0};
+  if(shoot){shoot.l+=14*dpr;const g=x.createLinearGradient(shoot.x+shoot.l,shoot.y+shoot.l*.4,shoot.x+shoot.l-120*dpr,shoot.y+(shoot.l-120*dpr)*.4);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=1.5*dpr;x.beginPath();x.moveTo(shoot.x+shoot.l,shoot.y+shoot.l*.4);x.lineTo(shoot.x+shoot.l-120*dpr,shoot.y+(shoot.l-120*dpr)*.4);x.stroke();if(shoot.l>W*.5)shoot=null}}
+ x.globalAlpha=1;if(!rm)requestAnimationFrame(frame)};
+make();addEventListener('resize',()=>{dpr=Math.min(devicePixelRatio||1,2);make();if(rm)frame(0)});
+if(rm){frame(0);addEventListener('scroll',()=>frame(0),{passive:true})}else requestAnimationFrame(frame);
+const nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a[href^="#"]')];
+const onScroll=()=>{nav.classList.toggle('top',scrollY<40);let cur='';for(const a of links){const sec=document.querySelector(a.getAttribute('href'));if(sec&&sec.getBoundingClientRect().top<140)cur=a.getAttribute('href')}links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));
+watch();setTimeout(watch,50);
+}
+</script>
+</body>
+</html>
