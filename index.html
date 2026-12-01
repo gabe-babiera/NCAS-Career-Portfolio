@@ -149,13 +149,68 @@ nav a.on::after{content:"";display:block;height:2px;background:var(--orange);bor
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.patch,.cue i::after{animation:none}}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:0;padding-bottom:120px}.hero::after{bottom:-90vw;height:110vw}.cue{display:none}}
+
+.pill.dl{display:inline-flex;align-items:center;gap:8px;background:var(--orange);border-color:var(--orange);color:#1a0d05;font-weight:700;text-decoration:none;min-height:44px;transition:transform .15s,box-shadow .15s}
+.pill.dl:hover,.pill.dl:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,138,76,.35)}
+nav a.navdl{color:var(--orange);font-weight:700}
+nav b{font-family:Sora,system-ui,sans-serif}
+@media print{
+ @page{size:Letter;margin:0}
+ html,body{background:#080c1f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#080c1f url(stars-print.jpg) repeat 0 0/816px 1056px!important}
+ .alt,.hero,.band{background:transparent!important}
+ .exp,.sgroup{background:#131b3f!important}
+ .exp section+section{background:#152049!important}
+ .chips li{background:#18224d!important}
+ .photos figure::after{display:none}
+ .patch{filter:none!important}
+ .hero::after{box-shadow:none!important;background:radial-gradient(closest-side,#1d4fa8 0%,#123a7a 60%,#0e2f66 79%,#7cc4ff 80%,#7cc4ff 80.6%,#080c1f 81%)!important}
+ .pill{background:#121a3d!important}
+ .viewer{box-shadow:none!important}
+ #sky,nav,.cue,.dl{display:none!important}
+ *{animation:none!important;transition:none!important}
+ .rv{opacity:1!important;transform:none!important}
+ .hero{min-height:10.6in;break-after:page;padding-bottom:3.2in}
+ .hero::after{bottom:-3.6in;height:5.2in}
+ .band{padding:40px 52px}
+ .exp,.viewer,.sgroup,.chips li,.refs li{break-inside:avoid}
+ .exp,.sgroup{backdrop-filter:none;background:#131b3f}
+ #resume,#experience{break-before:page}
+ .sk,.summary{break-inside:avoid}
+ h2,.eyebrow{break-after:avoid}
+ .hero h1{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+ .hero h1 span{-webkit-text-fill-color:#a7b0d4!important}
+ .band{padding:30px 52px}
+ .exp{margin-top:18px}
+ .exp section{padding:12px 24px 18px}
+ .exp li{margin-bottom:5px}
+ .photos.n1 figure{aspect-ratio:2/1}
+ .wc{display:none}
+ .photos.n1 figure{aspect-ratio:21/9}
+}
+
+.cite{color:var(--blue);font-size:.88em;white-space:nowrap}
+sup.fn{line-height:0;font-size:.72em;margin-left:1px}sup.fn a{color:var(--orange);text-decoration:none;font-weight:700}sup.fn a:hover{text-decoration:underline}
+.skillchips li{display:flex;flex-direction:column;gap:2px;padding:12px 16px}
+.skillchips li b{font-weight:700}
+.skillchips li small{color:var(--mute);font-weight:400;font-size:14px}
+.subhead{margin:34px 0 14px;font-size:20px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.course{background:rgba(19,27,63,.72);border:1px solid var(--line);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
+.course h4{font:600 16px Sora,sans-serif;margin:0 0 6px;color:var(--orange)}
+.course p{margin:0;color:#d6dcf3;font-size:16px}
+.path .card .stage{margin:0 0 2px;color:var(--orange);font:600 13px Sora,sans-serif}
+.path .card{background:rgba(19,27,63,.72);backdrop-filter:blur(10px)}
+.refs ol.apa{padding-left:24px}
+@media(max-width:800px){.courses{grid-template-columns:minmax(0,1fr)}}
+@media print{.course,.path .card{background:#131b3f!important;backdrop-filter:none}#pathway{break-before:page}#pathway .lead{font-size:15px;margin-bottom:0}.path{gap:9px;margin-top:16px}.path .card{padding:10px 16px}.path .card h3{font-size:16px}.path .card p{font-size:13.5px;line-height:1.45;margin-top:3px}.path .dot{top:8px}.course,.path li{break-inside:avoid}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav><div class="wrap">
   <b>Gabriel Babiera</b>
-  <a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#resume">Resume</a><a href="#references">References</a>
+  <a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#pathway">Pathway</a><a href="#resume">Resume</a><a href="#references">References</a>
   <a class="li" href="https://www.linkedin.com/in/gabriel-babiera-8083b0303" aria-label="Gabriel Babiera on LinkedIn" title="LinkedIn"><svg viewBox="0 0 34 34" width="30" height="30" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#0a66c2"/><text x="17" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="#fff">in</text></svg></a>
 </div></nav>
 
@@ -210,10 +265,9 @@ nav a.on::after{content:"";display:block;height:2px;background:var(--orange);bor
 <section id="summary" class="band alt"><div class="wrap summary rv">
   <div>
     <p class="eyebrow">Overview</p><h2>Executive summary</h2>
-    <p>I am a student at Northern Virginia Community College (NVCC) working toward an Associate in Engineering. After NVCC, I plan to transfer to a four-year institution to complete a bachelor's degree. While I am not yet certain of my exact career path, I am interested in the intersection of medicine and space. I am curious about how the human body adapts to spaceflight, and that curiosity grew as I explored NASA resources through the NASA Community College Aerospace Scholars program.</p>
-    <p>My academic preparation has built a foundation for this interest. In high school, I took a radiology class where I studied the anatomy and physiology of the human body. As an Explainer at the Smithsonian's National Air and Space Museum, I teach visitors aerospace concepts, including how the vestibular system in the inner ear adapts to microgravity. At NVCC, I am taking courses such as chemistry and physics to strengthen my science background, and I research on my own time how the body adapts to space.</p>
-    <p>The NASA role that interests me most is a Biomedical Research Scientist in the Human Health and Performance Directorate at Johnson Space Center, who plans research to reduce the health and performance risks of spaceflight. This role connects to the Medical Scientist occupation on O*NET, which usually requires a doctoral degree. Along the way, I plan to apply for NASA OSTEM internships to gain hands-on research experience.</p>
-    <p class="wc">233 words</p>
+    <p>I am a first-year student at Northern Virginia Community College (NVCC) pursuing an Associate’s degree in Engineering. After NVCC, I plan to transfer to a four-year institution to complete a bachelor’s degree. I am not certain about what I want to do career-wise, but I am interested in the intersection of medicine and space. I am intrigued by how the human body adapts in space, and that curiosity grew as I explored NASA resources through this program.</p>
+    <p>Throughout my time in high school, I have built a foundation for this interest. I took a radiology class where I studied the anatomy and physiology of the human body. In addition, as an Explainer at the Smithsonian National Air and Space Museum, I teach visitors aerospace concepts, including how the vestibular system in the ear adapts to the microgravity environment in space. At NVCC, I am taking courses such as physics and chemistry to strengthen my science background, and I spend time conducting research about the effects space has on the human body.</p>
+    <p>The NASA role that interested me the most was a Biomedical Research Scientist in the Human Health and Performance Directorate. This role involves researching how to protect the health and performance of astronauts, studying how space affects astronauts' bodies, and creating plans to reduce health risks involved with space travel. This role connects to the Medical Scientist occupation on O*NET. Moving forward, I hope to attain an internship relating to my interests, such as NASA OSTEM.</p>
   </div>
 </div></section>
 
@@ -228,6 +282,12 @@ nav a.on::after{content:"";display:block;height:2px;background:var(--orange);bor
 </div></section>
 
 
+<section id="pathway" class="band"><div class="wrap">
+  <p class="eyebrow">Flight plan</p><h2>NASA career pathway</h2>
+  <p class="lead rv">Through NCAS, I explored O*NET, NASA's career and internship pages, the Faces of NASA series <span class="cite">(NASA, n.d.-e)</span>, and much more. Reading about the many different people behind NASA's missions showed me there are many paths to work and contribute at NASA. Here is the path I hope to take to become a Biomedical Research Scientist at NASA:</p>
+  <ol class="path rv" id="pathList"></ol>
+</div></section>
+
 <section id="resume" class="band alt"><div class="wrap">
   <h2>Resume</h2>
   <div class="viewer rv">
@@ -238,7 +298,7 @@ nav a.on::after{content:"";display:block;height:2px;background:var(--orange);bor
 
 <section id="references" class="band refs"><div class="wrap">
   <h2>References</h2>
-  <ol id="refList"></ol>
+  <ol id="refList" class="apa"></ol>
 </div></section>
 
 <footer>Gabriel Babiera · babiera.gabriel@gmail.com · NCAS Career Portfolio · November 2026</footer>
@@ -247,44 +307,71 @@ nav a.on::after{content:"";display:block;height:2px;background:var(--orange);bor
 {
 const s=(n)=>n.map(x=>`<a href="#ref-${x}">${x}</a>`).join(',');
 const skills=[
- ["Human anatomy and physiology","Technical","High school radiology class on the anatomy and physiology of the human body. Biology and medicine are core knowledge areas for medical scientists.",[2]],
- ["Space physiology research","Technical","Independent research on how microgravity affects the vestibular system, the inner-ear system for balance and spatial orientation.",[4]],
- ["Rocket construction and launch","Technical","Built a mid-power rocket with an F-class motor with the SuperNOVA Rocketry Club, from assembly to launch.",[7]],
- ["Technical troubleshooting","Technical","Troubleshoot audio, video, and lighting systems in real time as AVL Vice President, and hardened Windows and Linux systems in CyberPatriot (Platinum tier).",[7]],
- ["Safety procedures","Technical","Follow launch safety rules in rocketry and emergency protocols in HOSA. Medical scientists must follow strict safety procedures in the lab.",[2]],
- ["Science communication and public speaking","Professional","Teach 10+ aerospace concepts to 250+ museum visitors a day. O*NET lists speaking and writing clearly as key abilities for medical scientists.",[2]],
- ["Leadership","Professional","Vice President of NOVA Online SGA, representing 18,000 students, and Lead of Operations for StemSparks, running 5+ STEM workshops for 100+ students.",[6]],
- ["Teamwork and collaboration","Professional","Work with club officers, volunteers, and teammates across rocketry, SGA, and HOSA. NASA's human health labs interface with multidisciplinary teams.",[6]]
+ ["Human anatomy and physiology","Radiology class"],
+ ["Space physiology research","Independent research"],
+ ["Scientific and technical math","Chemistry, physics, engineering courses"],
+ ["Rocket construction and launch","SuperNOVA Rocketry Club"],
+ ["Technical troubleshooting","AVL team, CyberPatriot"],
+ ["Lab and launch safety procedures","Chemistry lab, rocketry launches"],
+ ["Emergency response protocols","HOSA: 1st place, Regional CPR/First Aid event"],
+ ["Science communication and public speaking","Smithsonian Explainer"],
+ ["Leadership","NOVA Online SGA Vice President"],
+ ["Teamwork and collaboration","Rocketry, SGA, HOSA"]
 ];
-document.getElementById('skillGrid').innerHTML=`<ul class="chips">${skills.map(([t])=>`<li>${t}</li>`).join('')}</ul>`;
+const course=[
+ ["Chemistry","Lab safety, measurement, and the chemistry of the human body. Medical scientists need knowledge of chemistry and must follow strict lab safety procedures "+"(O*NET, n.d.)."],
+ ["Physics","Forces, motion, and gravity, the foundation for understanding microgravity and how it changes balance and the vestibular system "+"(NASA, n.d.-b)."],
+ ["Engineering coursework (Associate in Engineering)","Problem solving, design, and technical math. NASA's human health labs work with multidisciplinary teams that include engineers "+"(USAJOBS, n.d.-b)."]
+];
+const cite=t=>t.replace(/\(([^()]*n\.d\.[^()]*|NASA, 2019)\)/g,'<span class="cite">($1)</span>');
+document.getElementById('skillGrid').innerHTML=`<ul class="chips skillchips">${skills.map(([t,w])=>`<li><b>${t}</b><small>${w}</small></li>`).join('')}</ul>
+<h3 class="subhead">Relevant coursework at NVCC</h3><div class="courses">${course.map(([t,d])=>`<div class="course"><h4>${t}</h4><p>${cite(d)}</p></div>`).join('')}</div>`;
 
 const exps=[
  {img:[["explainers.jpg","Smithsonian Explainers in front of a space shuttle at the National Air and Space Museum"]],t:"Explainer, Smithsonian's National Air and Space Museum",m:"Work experience · April 2025 – Present",
   d:["Interact with 250+ visitors daily through hands-on science demonstrations at discovery stations","Teach 10+ aerospace concepts, including how the vestibular system in the inner ear adapts to microgravity","Adapt explanations for audiences of all ages and backgrounds","Sparked my own research into how the human body changes in space"],
-  a:[`NASA studies this same topic: astronauts can feel nausea and disorientation for a few days while the brain adapts to microgravity`,`NASA's neuroscience team investigates how spaceflight affects the central nervous system and astronaut performance`,`NASA is developing virtual and augmented reality tools to help astronauts adapt, which may also help treat balance disorders on Earth`,`My communication skills match O*NET's emphasis on speaking and writing clearly for medical scientists`]},
+  a:[`NASA studies this same topic: astronauts can feel nausea and disorientation for a few days while the brain adapts to microgravity (NASA, n.d.-b)`,`NASA's neuroscience team investigates how spaceflight affects the central nervous system and astronaut performance (NASA, n.d.-c)`,`NASA is developing virtual and augmented reality tools to help astronauts adapt, which may also help treat balance disorders on Earth (NASA, n.d.-c)`,`My communication skills match O*NET's emphasis on speaking and writing clearly for medical scientists (O*NET, n.d.)`]},
  {img:[["rocket-launch.jpg","A SuperNOVA Rocketry Club rocket lifting off from the launch pad"],["rocketry-team.jpg","SuperNOVA Rocketry Club members with their rockets on launch day"]],t:"Secretary, SuperNOVA Rocketry Club",m:"Project experience · September 2026 – Present",
   d:["Built a mid-power rocket powered by an F-class motor over four weeks, from construction to launch","Followed launch safety procedures and worked with teammates on the build","Record meeting minutes, maintain club records, and coordinate schedules and updates for members"],
-  a:[`NASA's H-3PO Laboratory at Johnson Space Center works with multidisciplinary teams to analyze physiological data and improve crew health`,`Hands-on building and testing skills are a priority in NASA's Next Gen STEM workforce efforts`,`The careful, step-by-step habits I practice at launches carry over to lab research, where O*NET lists cautiousness and integrity as key traits`]},
- {t:"Radiology Course and HOSA – Future Health Professionals",m:"Academic experience · John Champe High School",
-  d:["Studied the anatomy and physiology of the human body and how imaging lets us see inside it","Placed 1st in the Regional HOSA CPR/First Aid event and qualified for the State round","Practiced emergency response protocols and hands-on clinical skills with a team"],
-  a:[`Biology and medicine are core knowledge areas for medical scientists on O*NET`,`NASA's Human Research Program focuses on understanding what happens to the human body in space`,`Human Health and Performance internship projects at Johnson Space Center include astronaut musculoskeletal health and Spaceflight Associated Neuro-Ocular Syndrome (SANS)`]}
+  a:[`NASA's H-3PO Laboratory at Johnson Space Center works with multidisciplinary teams to analyze physiological data and improve crew health (USAJOBS, n.d.-b)`,`Hands-on building and testing skills are a priority in NASA's Next Gen STEM workforce efforts (NASA, n.d.-d)`,`The careful, step-by-step habits I practice at launches carry over to lab research, where O*NET lists cautiousness and integrity as key traits (O*NET, n.d.)`]},
+ {t:"Radiology Course and Independent Research",m:"Academic experience · John Champe High School and ongoing",
+  d:["Studied the anatomy and physiology of the human body and how medical imaging lets us see inside it","Researched how the vestibular system in the inner ear adapts to microgravity, causing temporary nausea and disorientation, and how it readapts after landing","Explored how microgravity affects bones and muscles, and why astronauts exercise daily on long missions","Learned about Spaceflight Associated Neuro-Ocular Syndrome (SANS), a condition that can affect astronauts' eyes and vision"],
+  a:[`Biology and medicine are core knowledge areas for medical scientists on O*NET (O*NET, n.d.)`,`NASA's Human Research Program focuses on understanding what happens to the human body in space (NASA, 2019)`,`NASA's neuroscience research examines how astronauts adapt their balance and orientation in microgravity and after returning to Earth (NASA, n.d.-b)`,`Human Health and Performance internship projects at Johnson Space Center include astronaut musculoskeletal health and SANS, the same topics I researched (Prosple, n.d.)`]}
 ];
-const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${cite(x)}</li>`).join('')}</ul>`;
 document.getElementById('expList').innerHTML=exps.map(e=>`<article class="exp rv"><header><h3>${e.t}</h3><p>${e.m}</p></header>${e.img?`<div class="photos n${e.img.length}">${e.img.map(([src,alt])=>`<figure><img src="${src}" alt="${alt}" loading="lazy"></figure>`).join('')}</div>`:''}<section><h4>What I did</h4>${ul(e.d)}</section><section><h4>Alignment with NASA</h4>${ul(e.a)}</section></article>`).join('');
 
 
-const refs=[
- ["USAJOBS. (n.d.). Biomedical Research Scientist, NASA Johnson Space Center, Human Health and Performance Directorate.","https://www.usajobs.gov/job/605924200"],
- ["O*NET / My Next Move. (n.d.). Medical scientists (19-1042.00).","https://www.mynextmove.org/vets/profile/summary/19-1042.00"],
- ["NASA. (n.d.). Internship programs.","https://www.nasa.gov/learning-resources/internship-programs/"],
- ["NASA. (n.d.). Neuroscience: Re-learning to sense and control motion.","https://www.nasa.gov/mission_pages/station/research/news/neuroscience"],
- ["NASA. (n.d.). Neuroscience (Human Health and Performance).","https://www.nasa.gov/general/neuroscience/"],
- ["USAJOBS. (n.d.). Human Physiology, Performance, Protection, and Operations (H-3PO) Laboratory position, NASA Johnson Space Center.","https://www.usajobs.gov/job/601558900"],
- ["NASA. (n.d.). Next Gen STEM for careers.","https://www.nasa.gov/learning-resources/next-gen-stem-for-careers/"],
- ["NASA. (2019). Houston We Have a Podcast, Episode 123: Humans in space.","https://www.nasa.gov/podcasts/houston-we-have-a-podcast/humans-in-space"],
- ["Prosple. (n.d.). Human Health & Performance Directorate division intern, Johnson Space Center.","https://prosple.com/graduate-employers/johnson-space-center/jobs-internships/human-health-performance-directorate-division-intern"]
+const path=[
+ ["Now","Northern Virginia Community College","Associate in Engineering (2026–2028). Chemistry, physics, and engineering coursework, NCAS, and the SuperNOVA Rocketry Club build my science foundation, technical math, and teamwork."],
+ ["Next","Research","Build hands-on research experience by continuing my independent research on how the human body adapts to space and seeking research opportunities in human health. NASA's Human Health and Performance projects at Johnson Space Center study topics such as astronaut musculoskeletal health and SANS (Prosple, n.d.)."],
+ ["Transfer","Bachelor's degree","Transfer to a four-year university in a field such as biomedical engineering or biology, and join a university research lab."],
+ ["Graduate","Ph.D.","Medical scientists usually need a doctoral degree, and many earn a Ph.D. in a life science (O*NET, n.d.). Skills to build: designing studies, leading research, and publishing findings."],
+ ["Goal","Biomedical Research Scientist, NASA","Plan research that reduces the health and performance risks of spaceflight in the Human Health and Performance Directorate at Johnson Space Center (USAJOBS, n.d.-a), helping keep astronauts healthy on missions to the Moon and Mars."]
 ];
-document.getElementById('refList').innerHTML=refs.map(([t,u],i)=>`<li id="ref-${i+1}">${t} <a href="${u}">${u}</a></li>`).join('');
+document.getElementById('pathList').innerHTML=path.map(([k,t,d],i)=>`<li><span class="dot">${i+1}</span><div class="card"><p class="stage">${k}</p><h3>${t}</h3><p>${cite(d)}</p></div></li>`).join('');
+
+const refs={
+ "NASA, 2019":["NASA. (2019). <i>Houston we have a podcast, episode 123: Humans in space</i>.","https://www.nasa.gov/podcasts/houston-we-have-a-podcast/humans-in-space"],
+ "NASA, n.d.-a":["NASA. (n.d.). <i>Internship programs</i>.","https://www.nasa.gov/learning-resources/internship-programs/"],
+ "NASA, n.d.-b":["NASA. (n.d.). <i>Neuroscience: Re-learning to sense and control motion</i>.","https://www.nasa.gov/mission_pages/station/research/news/neuroscience"],
+ "NASA, n.d.-c":["NASA. (n.d.). <i>Neuroscience</i> [Human Health and Performance].","https://www.nasa.gov/general/neuroscience/"],
+ "NASA, n.d.-d":["NASA. (n.d.). <i>Next Gen STEM for careers</i>.","https://www.nasa.gov/learning-resources/next-gen-stem-for-careers/"],
+ "NASA, n.d.-e":["NASA. (n.d.). <i>Faces of NASA</i>.","https://www.nasa.gov/gallery/faces-of-nasa/"],
+ "O*NET, n.d.":["O*NET / My Next Move. (n.d.). <i>Medical scientists (19-1042.00)</i>.","https://www.mynextmove.org/vets/profile/summary/19-1042.00"],
+ "Prosple, n.d.":["Prosple. (n.d.). <i>Human Health &amp; Performance Directorate division intern, Johnson Space Center</i>.","https://prosple.com/graduate-employers/johnson-space-center/jobs-internships/human-health-performance-directorate-division-intern"],
+ "USAJOBS, n.d.-a":["USAJOBS. (n.d.). <i>Biomedical research scientist</i> [NASA Johnson Space Center, Human Health and Performance Directorate].","https://www.usajobs.gov/job/605924200"],
+ "USAJOBS, n.d.-b":["USAJOBS. (n.d.). <i>Human Physiology, Performance, Protection, and Operations (H-3PO) Laboratory position</i> [NASA Johnson Space Center].","https://www.usajobs.gov/job/601558900"]
+};
+const order=[];
+document.querySelectorAll('.cite').forEach(el=>{
+ const k=el.textContent.replace(/^\s*\(|\)\s*$/g,'');
+ if(!refs[k]){el.remove();return}
+ let n=order.indexOf(k)+1; if(!n){order.push(k);n=order.length}
+ const sp=el.previousSibling; if(sp&&sp.nodeType===3) sp.textContent=sp.textContent.replace(/\s+$/,'');
+ el.outerHTML=`<sup class="fn"><a href="#ref-${n}">${n}</a></sup>`;
+});
+document.getElementById('refList').innerHTML=order.map((k,i)=>`<li id="ref-${i+1}">${refs[k][0]} <a href="${refs[k][1]}">${refs[k][1]}</a></li>`).join('');
 }
 
 {
